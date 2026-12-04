@@ -1,0 +1,31 @@
+# 构建产物
+dist/
+*.exe
+*.zip
+*.pdb
+*.log
+
+# 生成/下载的中间文件
+build/app.ico
+build/kernel.zip
+build/readme.txt
+build/Uninstall.exe
+
+# 内核（体积大，构建时自动下载，见 build/fetch-kernel.ps1）
+kernel/
+mihomo/
+
+# 运行时产物
+logs/
+settings.ini
+selftest-result.txt
+setup-selftest.txt
+*.nobom.tmp
+*.tmp
+
+# IDE / 系统
+.vs/
+bin/
+obj/
+Thumbs.db
+desktop.ini

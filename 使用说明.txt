@@ -1,0 +1,108 @@
+Mihomo 规则集转换器 beta-1.0
+==============================
+
+【这是什么】
+MihomoRulesConverter 是一款把 mihomo / Clash.Meta 规则集在 txt / yaml 与 mrs 之间
+批量互转的 Windows 小工具，并支持从网络批量下载规则文件。
+- 正向：txt / yaml  →  mrs
+- 反向：mrs  →  txt / yaml
+- 批量下载：粘贴链接，批量下载规则文件到本地
+- 自带 mihomo 内核，支持在线更新 / 镜像加速 / 版本回滚
+- 软件自更新：可检查新版本并跳转下载页
+本软件 100% 由 DeepSeek Harness 制作与维护。
+
+【快速上手（3 分钟）】
+第一步：安装
+  双击 MihomoRulesConverter-Setup-beta-1.0.exe；
+  选择安装位置（默认用户目录，无需管理员），勾选桌面快捷方式；
+  点「安装」，完成后从桌面打开。
+
+第二步：准备规则文件（二选一）
+  A. 已有规则文件：直接进入第三步。
+  B. 从网上下载：
+     1) 复制规则文件链接，例如 https://raw.githubusercontent.com/.../rule.txt
+     2) 打开菜单「工具 → 批量下载规则文件…」
+     3) 每行粘贴一个链接，选择保存目录，点「开始下载」
+
+第三步：批量转换
+  1) 主界面「方向」选择转换类型：
+     - 文本/YAML → MRS   把 txt / yaml 规则转成 mrs
+     - MRS → 文本        把 mrs 转回 txt
+     - MRS → YAML        把 mrs 转成 yaml
+  2)「输入目录」选择规则所在文件夹（可把文件夹拖到窗口上）
+  3)「输出目录」可留空：结果生成在源文件旁边
+  4) 点「开始转换」，进度条与日志会显示处理结果
+
+【菜单说明】
+文件
+  - 打开输入目录 / 打开输出目录 / 退出
+工具
+  - 批量下载规则文件…   从链接批量下载 txt / yaml / mrs
+  - 内核管理…           检查更新 / 从本地 zip 安装 / 回滚内核
+  - 原始日志…           查看 mihomo 的英文原始输出
+  - 保存日志…           导出完整日志 txt
+帮助
+  - 使用说明            打开本窗口
+  - 检查软件更新…       查询 GitHub 最新版本，可跳转下载页
+  - 关于                版本、DeepSeek Harness 声明、联系方式
+
+【镜像前缀】
+「内核管理」与「批量下载」里都有「镜像前缀」下拉框：
+  - 默认「（GitHub 直连，不使用镜像）」；
+  - 预设：https://gh-proxy.com 、https://ghfast.top 、
+          https://gh-proxy.net 、https://ghproxy.net ；
+  - 也可以直接输入自定义镜像前缀（文本框可编辑），例如你的私有代理。
+说明：镜像前缀会拼在原始 GitHub 地址前面，例如
+  https://gh-proxy.com/https://github.com/.../xxx.zip
+
+【软件更新】
+两种方式：
+  - 菜单「帮助 → 检查软件更新…」；
+  - 「帮助 → 关于」窗口中的「检查软件更新」按钮。
+程序会查询 GitHub 仓库的最新 Release：
+  - 有新版本：提示当前版本与最新版本，可一键打开下载页；
+  - 已是最新：提示当前版本；
+  - 若仓库尚未发布 Release：提示无法获取，并给出仓库 Releases 地址。
+
+【选项说明】
+方向：转换类型（见上）
+行为：auto（推荐，自动判断）/ domain / ipcidr
+格式：正向时的源文件格式（text / yaml）
+包含子目录：递归处理输入目录下的子文件夹
+强制重转：忽略"已是最新"的判断，全部重新转换
+停止：立即中断当前批量任务
+
+【常见问题】
+Q1：反向转换失败？
+A1：mrs 分 domain / ipcidr 两类。行为选「auto」会自动尝试两种；
+    仍失败说明文件损坏或不是 mrs 格式。
+
+Q2：更新内核或下载失败？
+A2：在「镜像前缀」里选一个预设（如 gh-proxy.com）或填自定义前缀后重试，
+    也可以用「从本地 zip 安装」。
+
+Q3：安装时提示需要管理员权限？
+A3：点弹窗中的「是」，安装程序会自动提权并完成安装，无需手动重开。
+
+Q4：日志在哪里？
+A4：程序目录 logs\ 下自动保存；也可「工具 → 保存日志…」手动导出。
+
+Q5：检查软件更新提示无法获取？
+A5：说明 GitHub 仓库还没有发布 Release（或网络不通）。
+    发布方法：把代码推到 GitHub 后打 tag（如 beta-1.0）并推送，
+    Actions 会自动构建并创建 Release。
+
+【命令行（可选，适合批处理）】
+转换：
+  MihomoRulesConverter.exe --cli <输入目录> [--direction to-mrs|from-mrs-text|from-mrs-yaml] [--out <目录>] [--recursive] [--force] [--timeout <秒>]
+
+下载：
+  MihomoRulesConverter.exe --download <保存目录> <url1> [url2 ...] [--mirror <镜像前缀>] [--skip-existing]
+
+自检：
+  MihomoRulesConverter.exe --selftest
+
+【联系方式】
+GitHub 主页：https://github.com/GA1212123?tab=repositories
+Telegram 频道：https://t.me/+D-DQp_q8Dow0MDI1
+Telegram 群组：https://t.me/+ne6OitTRi4EyMzA1
