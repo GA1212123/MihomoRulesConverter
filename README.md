@@ -67,8 +67,6 @@ MihomoRulesConverter.exe --download D:\rules https://raw.githubusercontent.com/x
 ## 联系方式
 
 - GitHub：<https://github.com/GA1212123?tab=repositories>
-- Telegram 频道：<https://t.me/+D-DQp_q8Dow0MDI1>
-- Telegram 群组：<https://t.me/+ne6OitTRi4EyMzA1>
 
 （软件内「关于」窗口同样提供可点击链接）
 
